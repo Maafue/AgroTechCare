@@ -56,16 +56,18 @@ public class Contract {
     )
     private Set<Machine> machines = new HashSet<>();
 
-    public Contract(Client client, String number, ContractType type) {
+
+    public Contract(Client client, ContractType type, String number) {
         this.client = client;
-        this.number = number;
         this.type = type;
+        this.number = number;
     }
 
-    public void addMachine(Machine machine){
+    public void addMachine(Machine machine) {
         machines.add(Objects.requireNonNull(machine));
     }
-    public void removeMachine(Machine machine){
+
+    public void removeMachine(Machine machine) {
         machines.remove(Objects.requireNonNull(machine));
     }
 

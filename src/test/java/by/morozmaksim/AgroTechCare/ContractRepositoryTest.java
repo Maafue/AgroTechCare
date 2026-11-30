@@ -70,8 +70,8 @@ public class ContractRepositoryTest {
 
         Contract contract = new Contract(
                 client,
-                "number",
-                ContractType.SALE);
+                ContractType.SALE,
+                "number");
         contract.addMachine(machine);
         contract.addMachine(machine2);
         Contract savedContract = contractRepository.saveAndFlush(contract);
@@ -100,15 +100,15 @@ public class ContractRepositoryTest {
         machineRepository.save(machine);
         Contract contract = new Contract(
                 client,
-                "number",
-                ContractType.SALE);
+                ContractType.SALE,
+                "number");
         contract.addMachine(machine);
         contractRepository.saveAndFlush(contract);
 
         Contract contract2 = new Contract(
                 client,
-                "number2",
-                ContractType.SALE);
+                ContractType.SALE,
+                "number 2");
         contract2.addMachine(machine);
         contractRepository.saveAndFlush(contract2);
 
@@ -128,15 +128,13 @@ public class ContractRepositoryTest {
 
         Contract contract = new Contract(
                 client,
-                "number",
-                ContractType.SALE);
+                ContractType.SALE,
+                "number");
 
         LocalDate localDate = LocalDate.now();
         contract.setSignedDate(localDate.plusDays(1L));
         contract.setEndDate(localDate);
-        assertThatThrownBy(()->{
-            contractRepository.saveAndFlush(contract);
-        })
+        assertThatThrownBy(()-> contractRepository.saveAndFlush(contract))
                 .isInstanceOf(DataIntegrityViolationException.class)
                 .hasMessageContaining("chk_contracts_signed_date_end_date");
     }

@@ -60,12 +60,12 @@ public class User {
         return User.class.hashCode();
     }
 
-    public User(String username, String passwordHash, String lastName, String firstName, Role role) {
+    public User(String username, String passwordHash, String lastName, String firstName, Role role, boolean active) {
         this.username = username;
         this.passwordHash = passwordHash;
         this.lastName = lastName;
         this.firstName = firstName;
         this.role = role;
-        this.active = true;
+        this.active = active;
     }
 }

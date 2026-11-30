@@ -81,7 +81,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
         user.setClient(client);
         userRepository.saveAndFlush(user);
 
@@ -128,7 +128,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
         user.setClient(client);
         userRepository.saveAndFlush(user);
 
@@ -174,7 +174,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
         user.setClient(client);
 
         Machine anotherMachine = new Machine(
@@ -219,7 +219,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
         user.setClient(client);
         userRepository.saveAndFlush(user);
 
@@ -270,7 +270,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.MANAGER);
+                Role.MANAGER, true);
         userRepository.saveAndFlush(user);
 
         assertThatThrownBy(() -> {
@@ -306,7 +306,7 @@ public class WorkOrderRepositoryTest {
                 "hash",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
         user.setClient(client);
 
         assertThatThrownBy(() -> {

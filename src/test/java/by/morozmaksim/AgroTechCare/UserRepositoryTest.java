@@ -26,7 +26,7 @@ public class UserRepositoryTest {
                 "pwd",
                 "lastname",
                 "firstname",
-                Role.CLIENT);
+                Role.CLIENT, true);
 
         assertThatThrownBy(() -> {
             userRepository.saveAndFlush(user);
@@ -42,7 +42,7 @@ public class UserRepositoryTest {
                 "pwd",
                 "lastname",
                 "firstname",
-                Role.MANAGER);
+                Role.MANAGER, true);
 
         userRepository.saveAndFlush(user);
 
@@ -51,7 +51,7 @@ public class UserRepositoryTest {
                 "pwd",
                 "lastname",
                 "firstname",
-                Role.MANAGER);
+                Role.MANAGER, true);
 
         assertThatThrownBy(() -> {
             userRepository.saveAndFlush(duplicate);

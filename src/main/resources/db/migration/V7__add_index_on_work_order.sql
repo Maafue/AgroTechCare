@@ -1,0 +1,1 @@
+CREATE INDEX idx_work_orders_created_by on work_orders(created_by);

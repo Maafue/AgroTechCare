@@ -13,22 +13,19 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "work_orders")
-@Setter
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class WorkOrder {
 
-    @Setter(AccessLevel.NONE)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Setter(AccessLevel.NONE)
     @Column(name = "number", insertable = false, updatable = false)
     private String number;
 
@@ -36,7 +33,6 @@ public class WorkOrder {
     @JoinColumn(name = "client_id", nullable = false)
     private Client client;
 
-    @Setter(AccessLevel.NONE)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "machine_id")
     private Machine machine;
@@ -45,7 +41,6 @@ public class WorkOrder {
     @JoinColumn(name = "contract_id")
     private Contract contract;
 
-    @Setter(AccessLevel.NONE)
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private WorkOrderStatus status;
@@ -53,6 +48,7 @@ public class WorkOrder {
     @Column(name = "reason")
     private String reason;
 
+    @Setter
     @Column(name = "place_of_work")
     private String placeOfWork;
 
@@ -62,6 +58,7 @@ public class WorkOrder {
     @Column(name = "contact_phone")
     private String contactPhone;
 
+    @Setter
     @Column(name = "planned_date")
     private LocalDate plannedDate;
 
@@ -71,11 +68,11 @@ public class WorkOrder {
 
     @Column(name = "created_at")
     @CreationTimestamp
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @Column(name = "updated_at")
     @UpdateTimestamp
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     @Version
     private int version;
